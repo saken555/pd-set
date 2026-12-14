@@ -3,155 +3,41 @@
 <head>
   <meta charset="utf-8" />
   <script src="https://cdn.jsdelivr.net/npm/@pipedrive/app-extensions-sdk@0/dist/index.umd.js"></script>
-  <style>
-    :root {
-      --bg: #fffff;
-      --surface: #f7ff9;
-      --text: #1f2328;
-      --muted: #57606a;
-      --border: #d0dde;
-      --accent: #017737;
-      --accent-hover: #015c2a;
-      --ring: rgba(1, 119, 55, 0.16);
-      --radius: 8px;
-    }
-
-    * { box-sizing: border-box; }
-
-    body {
-      margin: 0;
-      padding: 18px;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      font-size: 13.5px;
-      color: var(--text);
-      background: var(--bg);
-    }
-
-    .card {
-      max-width: 480px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 18px;
-    }
-
-    .title {
-      margin: 0 0 14px;
-      font-size: 15px;
-      font-weight: 700;
-      letter-spacing: -0.01em;
-    }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
-    }
-
-    .field label {
-      display: block;
-      margin-bottom: 5px;
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--muted);
-    }
-
-    .field input[type="number"] {
-      width: 100%;
-      padding: 8px 10px;
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      background: var(--bg);
-      color: var(--text);
-      font-size: 13.5px;
-      outline: none;
-      transition: border-color 0.15s, box-shadow 0.15s;
-    }
-
-    .field input[type="number"]:focus {
-      border-color: var(--accent);
-      box-shadow: 0 0 0 3px var(--ring);
-    }
-
-    .chk {
-      display: flex;
-      align-items: center;
-      gap: 9px;
-      margin: 16px 0;
-      padding: 10px 12px;
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      cursor: pointer;
-      user-select: none;
-    }
-
-    .chk input[type="checkbox"] {
-      width: 16px;
-      height: 16px;
-      margin: 0;
-      accent-color: var(--accent);
-      cursor: pointer;
-    }
-
-    .chk span {
-      font-size: 13px;
-      font-weight: 500;
-    }
-
-    .actions {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    button {
-      padding: 8px 18px;
-      border: none;
-      border-radius: var(--radius);
-      background: var(--accent);
-      color: #fff;
-      font-size: 13.5px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: background 0.15s;
-    }
-
-    button:hover { background: var(--accent-hover); }
-
-    #msg {
-      font-size: 12.5px;
-      color: var(--accent);
-      word-break: break-word;
-    }
-  </style>
+  <script src="https://cdn.tailwindcss.com"></script>
 </head>
-<body>
-  <form id="f" class="card">
-    <h3 class="title">Debt &amp; Overdue Rules</h3>
-    <div class="grid">
-      <div class="field">
-        <label for="minAmt">Min debt</label>
-        <input id="minAmt" type="number" min="0" step="0.01" value="100" required />
+<body class="p-4 bg-white text-slate-900 text-sm">
+  <form id="f" class="max-w-lg bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-4">
+    <h3 class="text-base font-semibold text-slate-900">Debt &amp; Overdue Rules</h3>
+
+    <div class="grid grid-cols-3 gap-3">
+      <div>
+        <label for="minAmt" class="block text-xs font-medium text-slate-600 mb-1">Min debt</label>
+        <input id="minAmt" type="number" min="0" step="0.01" value="100" required
+          class="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-sm focus:outline-none focus:border-emerald-700 focus:ring-2 focus:ring-emerald-700/20" />
       </div>
-      <div class="field">
-        <label for="warnDays">Warn days</label>
-        <input id="warnDays" type="number" min="0" step="1" value="7" required />
+      <div>
+        <label for="warnDays" class="block text-xs font-medium text-slate-600 mb-1">Warn days</label>
+        <input id="warnDays" type="number" min="0" step="1" value="7" required
+          class="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-sm focus:outline-none focus:border-emerald-700 focus:ring-2 focus:ring-emerald-700/20" />
       </div>
-      <div class="field">
-        <label for="maxInv">Max invoices</label>
-        <input id="maxInv" type="number" min="1" step="1" value="5" required />
+      <div>
+        <label for="maxInv" class="block text-xs font-medium text-slate-600 mb-1">Max invoices</label>
+        <input id="maxInv" type="number" min="1" step="1" value="5" required
+          class="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-sm focus:outline-none focus:border-emerald-700 focus:ring-2 focus:ring-emerald-700/20" />
       </div>
     </div>
 
-    <label class="chk">
-      <input id="allAccess" type="checkbox" />
-      <span>Allow non-admins to edit settings</span>
+    <label class="flex items-center gap-2.5 p-2.5 bg-white border border-slate-200 rounded-lg cursor-pointer select-none">
+      <input id="allAccess" type="checkbox" class="w-4 h-4 accent-emerald-700 rounded cursor-pointer" />
+      <span class="text-xs font-medium text-slate-800">Allow non-admins to edit settings</span>
     </label>
 
-    <div class="actions">
-      <button type="submit">Save</button>
-      <span id="msg"></span>
+    <div class="flex items-center gap-3">
+      <button type="submit"
+        class="px-4 py-2 bg-emerald-700 hover:bg-emerald-800 text-white text-sm font-semibold rounded-lg cursor-pointer transition">
+        Save
+      </button>
+      <span id="msg" class="text-xs text-emerald-700 break-all"></span>
     </div>
   </form>
 
@@ -169,7 +55,6 @@
           max_inv: +document.getElementById('maxInv').value,
           all_access: document.getElementById('allAccess').checked
         };
-        // Замени URL ниже на адрес своего API, когда подключишь бэкенд:
         // await fetch('https://your-api.com/settings', { method: 'POST', headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + tok }, body: JSON.stringify(data) });
         document.getElementById('msg').textContent = 'Saved: ' + JSON.stringify(data);
       };
