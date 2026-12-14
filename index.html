@@ -1,0 +1,26 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <script src="https://cdn.jsdelivr.net/npm/@pipedrive/app-extensions-sdk@0/dist/index.umd.js"></script>
+</head>
+<body>
+  <h3>Settings</h3>
+  <pre id="out">Loading...</pre>
+  <script>
+    (async () => {
+      const p = new URLSearchParams(location.search);
+      document.getElementById('out').textContent = JSON.stringify({
+        id: p.get('id'),
+        uid: p.get('userId'),
+        cid: p.get('companyId'),
+        tok: !!p.get('token')
+      }, null, 2);
+
+      const sdk = await new AppExtensionsSDK({ identifier: p.get('id') }).initialize({
+        size: { height: 400 }
+      });
+    })();
+  </script>
+</body>
+</html>
