@@ -4,45 +4,162 @@
   <meta charset="utf-8" />
   <script src="https://cdn.jsdelivr.net/npm/@pipedrive/app-extensions-sdk@0/dist/index.umd.js"></script>
   <style>
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: #26292c; margin: 16px; font-size: 14px; }
-    .box { max-width: 420px; }
-    .field { margin-bottom: 14px; }
-    label { display: block; font-weight: 600; margin-bottom: 4px; }
-    input[type="number"] { width: 100%; box-sizing: border-box; padding: 8px 10px; border: 1px solid #cbcccd; border-radius: 4px; font-size: 14px; }
-    .chk { display: flex; align-items: center; gap: 8px; margin: 16px 0; cursor: pointer; }
-    .chk input { width: 16px; height: 16px; margin: 0; }
-    button { background: #017737; color: #fff; border: none; padding: 8px 16px; border-radius: 4px; font-weight: 600; cursor: pointer; font-size: 14px; }
-    button:hover { background: #015f2c; }
-    #msg { margin-top: 12px; font-size: 13px; color: #017737; }
+    :root {
+      --bg: #ffffff;
+      --surface: #f7f8f9;
+      --text: #1f2328;
+      --muted: #57606a;
+      --border: #d0d7de;
+      --accent: #017737;
+      --accent-hover: #015c2a;
+      --ring: rgba(1, 119, 55, 0.16);
+      --radius: 8px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 18px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 13.5px;
+      color: var(--text);
+      background: var(--bg);
+    }
+
+    .card {
+      max-width: 480px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px;
+    }
+
+    .title {
+      margin: 0 0 14px;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .field label {
+      display: block;
+      margin-bottom: 5px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .field input[type="number"] {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 13.5px;
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    .field input[type="number"]:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--ring);
+    }
+
+    .chk {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      margin: 16px 0;
+      padding: 10px 12px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .chk input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      margin: 0;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .chk span {
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    .actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    button {
+      padding: 8px 18px;
+      border: none;
+      border-radius: var(--radius);
+      background: var(--accent);
+      color: #fff;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    button:hover { background: var(--accent-hover); }
+
+    #msg {
+      font-size: 12.5px;
+      color: var(--accent);
+      word-break: break-word;
+    }
   </style>
 </head>
 <body>
-  <form id="f" class="box">
-    <div class="field">
-      <label for="minAmt">Min debt threshold</label>
-      <input id="minAmt" type="number" min="0" step="0.01" value="100" required />
+  <form id="f" class="card">
+    <h3 class="title">Debt &amp; Overdue Rules</h3>
+    <div class="grid">
+      <div class="field">
+        <label for="minAmt">Min debt</label>
+        <input id="minAmt" type="number" min="0" step="0.01" value="100" required />
+      </div>
+      <div class="field">
+        <label for="warnDays">Warn days</label>
+        <input id="warnDays" type="number" min="0" step="1" value="7" required />
+      </div>
+      <div class="field">
+        <label for="maxInv">Max invoices</label>
+        <input id="maxInv" type="number" min="1" step="1" value="5" required />
+      </div>
     </div>
-    <div class="field">
-      <label for="warnDays">Overdue warning (days)</label>
-      <input id="warnDays" type="number" min="0" step="1" value="7" required />
-    </div>
-    <div class="field">
-      <label for="maxInv">Max open invoices</label>
-      <input id="maxInv" type="number" min="1" step="1" value="5" required />
-    </div>
+
     <label class="chk">
       <input id="allAccess" type="checkbox" />
       <span>Allow non-admins to edit settings</span>
     </label>
-    <button type="submit">Save</button>
-    <div id="msg"></div>
+
+    <div class="actions">
+      <button type="submit">Save</button>
+      <span id="msg"></span>
+    </div>
   </form>
 
   <script>
     (async () => {
       const p = new URLSearchParams(location.search);
       const tok = p.get('token');
-      await new AppExtensionsSDK({ identifier: p.get('id') }).initialize({ size: { height: 340 } });
+      await new AppExtensionsSDK({ identifier: p.get('id') }).initialize({ size: { height: 270 } });
 
       document.getElementById('f').onsubmit = async (e) => {
         e.preventDefault();
